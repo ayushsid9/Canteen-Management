@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Staff Interface</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="/socket.io/socket.io.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header class="staff-header">
+      <img src="/images/staff-logo.svg" alt="Staff Logo" class="logo" />
+      <h1>Order Management Dashboard</h1>
+    </header>
+
+    <div class="wrapper">
+      <main>
+        <section id="voiceOrder">
+          <h2>Place an Order with Voice</h2>
+          <button id="startVoiceInput" class="btn-microphone">
+            🎙 Start Voice Input
+          </button>
+          <p id="transcription">
+            Press the microphone button and start speaking...
+          </p>
+          <button id="submitVoiceOrder" class="btn-submit" disabled>
+            Submit Order
+          </button>
+        </section>
+        <section id="ordersDashboard">
+          <h2>Active Orders</h2>
+          <ul id="ordersList"></ul>
+        </section>
+      </main>
+
+      <main>
+        <section id="announcementSystem">
+          <h2>Order Announcements</h2>
+          <p id="announcementMessage">
+            Announcements are enabled. Pending orders will be announced every 2
+            minutes.
+          </p>
+          <button id="toggleAnnouncements" class="btn-toggle">
+            Disable Announcements
+          </button>
+        </section>
+        <br />
+        <br />
+        <div class="stocks">
+          <div>
+            <br />
+            <section id="update-stock">
+              <h2>Update Stock</h2>
+              <p id="announcementMessage">
+                List the number of ordered item to check and update availbilty.
+              </p>
+
+              <form id="stock-form">
+                <label for="item">Item:</label>
+                <input type="text" id="item" name="item" required />
+                <label for="quantity">Quantity:</label>
+                <input
+                  type="number"
+                  id="quantity"
+                  name="quantity"
+                  min="0"
+                  required
+                />
+                <button type="submit">Update Stock</button>
+              </form>
+            </section>
+            <section id="inventoryDashboard">
+    <h2>Current Inventory</h2>
+
+    <table id="inventoryTable">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Available Stock</th>
+            </tr>
+        </thead>
+
+        <tbody id="inventoryBody"></tbody>
+    </table>
+</section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
