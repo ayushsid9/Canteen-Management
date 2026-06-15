@@ -29,10 +29,10 @@ app.use(express.static("public"));
 // =======================
 
 app.get("/", (req, res) => {
-  res.redirect("/student");
+  res.redirect("/students");
 });
 
-app.get("/student", (req, res) => {
+app.get("/students", (req, res) => {
   res.sendFile(
     path.join(
       __dirname,
